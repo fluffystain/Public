@@ -110,7 +110,7 @@ async function generate(loc, hours) {
   $("#brief").hidden = false;
   $("#generate").disabled = true;
   history.replaceState(null, "", `?loc=${encodeURIComponent(loc.key)}&h=${hours}`);
-  document.title = `${loc.name} · Intel Brief`;
+  document.title = `${loc.name} · Roy H's super dooper info site`;
 
   const parts = { articles: [], reports: [] };
   const add = (p) => { parts.articles.push(...p.articles); parts.reports.push(...p.reports); };
@@ -395,7 +395,7 @@ function onClick(e) {
 async function share() {
   const url = location.href;
   if (navigator.share) {
-    try { await navigator.share({ title: `Intel brief: ${state.brief.location.name}`, url }); return; } catch (e) { if (e.name === "AbortError") return; }
+    try { await navigator.share({ title: `Roy H's super dooper info site: ${state.brief.location.name}`, url }); return; } catch (e) { if (e.name === "AbortError") return; }
   }
   copy(url, "Link copied. Anyone who opens it gets a fresh brief.");
 }
